@@ -1,0 +1,59 @@
+# Install
+
+The below direction allows for a test build on Ubuntu 18.04.5.  This is not fully production-ready as it does not adjust passwords and settings like [Sanjay's Direction](https://github.com/sanjayd/losap/wiki/New-Server-Setup). This process is still under development and might be adjusted to CentOS to improve similarity to the current build.
+
+## Initial build:
+### Install mysql 5.6.48
+
+```
+mkdir install_mysql
+cd install_mysql
+wget https://downloads.mysql.com/archives/get/p/23/file/mysql-server_5.6.48-1debian9_amd64.deb-bundle.tar
+tar xvf mysql-server_5.6.48-1debian9_amd64.deb-bundle.tar
+sudo dpkg -i *.deb
+sudo apt --fix-broken install
+```
+[Direction found here](https://stackoverflow.com/questions/62382968/install-mysql-5-6-on-ubuntu-20-04)
+
+The install will ask you to create a root password. Once the install is complete start the server with `sudo /etc/init.d/mysql start`
+
+### Install RVM , Ruby 1.9.3, and Rails 3.2.13
+
+```
+sudo apt install gnupg2
+gpg2 --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
+cd /tmp
+curl -sSL https://get.rvm.io -o rvm.sh
+cat /tmp/rvm.sh | bash -s stable --rails
+source /home/<user>/.rvm/scripts/rvm
+rvm install 1.9.3
+rvm use 1.9.3
+gem install bundler -v '~>1'
+```
+[Direction found here](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rvm-on-ubuntu-18-04)
+
+## Prep for Production:
+
+For this testing nginx and passenger were utilized. Again, to sync with the previous direction that needs to be adjusted.
+
+### Install passenger and nginx
+
+```
+gem install rack -v 1.6.0
+gem install passenger
+rvmsudo passenger-install-nginx-module
+```
+Once installed configure `/opt/nginx/conf/nginx.conf`:
+
+```
+server { 
+listen 80; 
+server_name <SERVER URL>; 
+passenger_enabled on; 
+root <PATH TO LOSAP DATA>/public; 
+}
+```
+
+Before implementing this the assets will need to be precompiled with `RAILS_ENV=production rake assets:precompile`. Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx reload`.
+
+ 
