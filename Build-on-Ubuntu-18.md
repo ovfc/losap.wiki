@@ -54,6 +54,6 @@ root <PATH TO LOSAP DATA>/public;
 }
 ```
 
-Before implementing this the assets will need to be precompiled with `RAILS_ENV=production rake assets:precompile`. Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx reload`.
+Before implementing this the assets will need to be precompiled with `RAILS_ENV=production rake assets:precompile`. Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx -s reload`.
 
  
