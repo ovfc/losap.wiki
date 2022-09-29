@@ -69,6 +69,7 @@ For this testing nginx and passenger were utilized. Again, to sync with the prev
 gem install rack -v 1.6.0
 gem install passenger
 sudo apt-get install libcurl4-openssl-dev
+sudo apt-get install libssl-dev
 rvmsudo passenger-install-nginx-module
 ```
 Once installed configure `/opt/nginx/conf/nginx.conf`:
