@@ -72,6 +72,13 @@ rvmsudo passenger-install-nginx-module
 ```
 Once installed configure `/opt/nginx/conf/nginx.conf`:
 
+Add the following after `http {`
+```
+passenger_root /home/bb/.rvm/gems/ruby-1.9.3-p551@losap/gems/passenger-6.0.15;
+passenger_ruby /home/bb/.rvm/gems/ruby-1.9.3-p551@losap/wrappers/ruby;
+```
+
+Then just before the last `}` add:
 ```
 server { 
 listen 80; 
