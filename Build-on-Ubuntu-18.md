@@ -17,6 +17,24 @@ sudo apt --fix-broken install
 
 The install will ask you to create a root password. Once the install is complete start the server with `sudo /etc/init.d/mysql start`
 
+Add the following to `/etc/mysql/my.cnf`
+
+```
+[mysqld]
+datadir = /var/lib/mysql/
+socket = /var/lib/mysql/mysql.sock
+```
+
+Connect into MySQL with `mysql -h 127.0.0.1  -u root -p` then run the following commands:
+
+```mysql
+GRANT ALL PRIVILEGES ON * . * TO 'losap'@'localhost';
+SET PASSWORD FOR  'losap'@'localhost' = PASSWORD('<password>');
+CREATE DATABASE losap;
+```
+The password should match the config located `losap/config/database.yml`
+
+
 ### Install RVM , Ruby 1.9.3, and Rails 3.2.13
 The following might need to be done for this version of rails to work:
 
@@ -63,6 +81,14 @@ root <PATH TO LOSAP DATA>/public;
 }
 ```
 
-Before implementing this the assets will need to be precompiled with `RAILS_ENV=production rake assets:precompile`. Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx -s reload`.
+Run the following commands to get everything started:
+
+```
+rake db:migrate RAILS_ENV=production
+rake db:seed RAILS_ENV=production
+rake assets:precompile RAILS_ENV=production
+```
+
+Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx -s reload`.
 
  
