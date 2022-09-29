@@ -18,7 +18,16 @@ sudo apt --fix-broken install
 The install will ask you to create a root password. Once the install is complete start the server with `sudo /etc/init.d/mysql start`
 
 ### Install RVM , Ruby 1.9.3, and Rails 3.2.13
+The following might need to be done for this version of rails to work:
 
+```
+sudo nano /etc/apt/sources.list
+add deb http://security.ubuntu.com/ubuntu bionic-security main
+sudo apt update && apt-cache policy libssl1.0-dev
+sudo apt-get install libssl1.0-dev
+```
+
+Then the following should work.
 ```
 sudo apt install gnupg2
 gpg2 --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
