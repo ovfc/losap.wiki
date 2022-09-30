@@ -53,6 +53,11 @@ cd /tmp
 curl -sSL https://get.rvm.io -o rvm.sh
 cat /tmp/rvm.sh | bash -s stable --rails
 source /home/<user>/.rvm/scripts/rvm
+```
+
+Clone the GitHub repo and move in to the folder for the next commands.
+
+```
 rvm install 1.9.3
 rvm use 1.9.3
 gem install bundler -v '~>1'
@@ -67,7 +72,7 @@ For this testing nginx and passenger were utilized. Again, to sync with the prev
 
 ```
 gem install rack -v 1.6.0
-gem install passenger
+gem install passenger -v -v 6.0.7
 sudo apt-get install libcurl4-openssl-dev
 sudo apt-get install libssl-dev
 rvmsudo passenger-install-nginx-module
