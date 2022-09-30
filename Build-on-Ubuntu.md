@@ -79,12 +79,6 @@ rvmsudo passenger-install-nginx-module
 ```
 Once installed configure `/opt/nginx/conf/nginx.conf`:
 
-Add the following after `http {`
-```
-passenger_root /home/bb/.rvm/gems/ruby-1.9.3-p551@losap/gems/passenger-6.0.15;
-passenger_ruby /home/bb/.rvm/gems/ruby-1.9.3-p551@losap/wrappers/ruby;
-```
-
 Then just before the last `}` add:
 ```
 server { 
@@ -98,9 +92,11 @@ root <PATH TO LOSAP DATA>/public;
 Run the following commands to get everything started:
 
 ```
-rake db:migrate RAILS_ENV=production
-rake db:seed RAILS_ENV=production
-rake assets:precompile RAILS_ENV=production
+bundle install
+RAILS_ENV=production rake db:setup
+RAILS_ENV=production rake assets:precompile
+RAILS_ENV=production rake db:seed 
+RAILS_ENV=production rake assets:precompile
 ```
 
 Then run `sudo /opt/nginx/sbin/nginx -t` to test the configuration. If the configuration passes run `sudo /opt/nginx/sbin/nginx -s reload`.
